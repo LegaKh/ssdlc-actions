@@ -6,6 +6,11 @@ on:
         description: "Name for the SBOM file"
         required: true
         type: string
+      checkout_submodules:
+        description: "Whether to recursively check out Git submodules"
+        required: false
+        default: true
+        type: boolean
 
 jobs:
   syft-sbom:
@@ -15,7 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          submodules: recursive
+          submodules: ${{ inputs.checkout_submodules && 'recursive' || 'false' }}
           persist-credentials: false
 
       - name: Generate CycloneDX SBOM
